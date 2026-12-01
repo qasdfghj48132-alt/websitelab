@@ -65,10 +65,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     function printFilters(filters) {
         const typeRooms = roomsForOtherFilters(filters, "type");
-        const typeValues = Array.from(new Map(typeRooms.map(room => [room.typeId, room.typeName])).entries());
+        const typeNames = new Map(typeRooms.map(room => [room.typeId, room.typeName]));
+        const typeValues = Array.from(typeNames.keys());
 
-        fillSelect(controls.type, typeValues, filters.type, "Любой тип", function (item) {
-            return item[1];
+        fillSelect(controls.type, typeValues, filters.type, "Любой тип", function (id) {
+            return typeNames.get(id);
         });
 
         const guestRooms = roomsForOtherFilters(filters, "guests");
